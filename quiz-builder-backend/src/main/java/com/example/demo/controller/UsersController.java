@@ -8,7 +8,7 @@ import com.example.demo.repository.UserRepository;
 
 import java.util.List;
 
-@CrossOrigin(origins = "http://localhost:5173") // allow frontend
+@CrossOrigin(origins = "*") // allow frontend
 @RestController
 @RequestMapping("/api/users")
 public class UsersController {
