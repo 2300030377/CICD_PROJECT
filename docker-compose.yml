@@ -1,0 +1,36 @@
+services:
+  mysqldb:
+    container_name: mysql-db
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: Charan_@2005
+      MYSQL_DATABASE: quiz
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql   # volume added here
+
+  backend:
+    container_name: springboot
+    build:
+      context: ./quiz-builder-backend
+      dockerfile: ../Quiz-Builder-FULLSTACK/backend.Dockerfile
+    ports:
+      - "2025:9096"
+    depends_on:
+      - mysqldb
+    restart: on-failure
+
+  frontend:
+    container_name: react
+    build:
+      context: ./frontend
+      dockerfile: ../Quiz-Builder-FULLSTACK/frontend.Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+# Declare volumes at the bottom
+volumes:
+  mysql-data:
